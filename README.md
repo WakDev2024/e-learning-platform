@@ -1,0 +1,44 @@
+# E-Learning Platform
+
+Full-stack e-learning platform built with **Laravel** (REST API + Sanctum) and **React** (Vite + Tailwind CSS) in a monorepo (`/backend`, `/frontend`).
+
+## Prerequisites
+- PHP 8.2+ (tested on PHP 8.5.9) with `pdo_mysql`
+- Composer
+- MySQL 8+ / MariaDB
+- Node.js 20+ & npm
+
+## Backend Setup (`/backend`)
+
+1. Copy environment config and install dependencies:
+   ```bash
+   cd backend
+   cp .env.example .env
+   composer install
+   php artisan key:generate
+   ```
+
+2. Create the MySQL databases (one for local dev, one for automated tests):
+   ```sql
+   CREATE DATABASE IF NOT EXISTS e_learning CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+   CREATE DATABASE IF NOT EXISTS e_learning_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+   ```
+
+3. Update `backend/.env` with your MySQL credentials (`DB_USERNAME`, `DB_PASSWORD`, `DB_PORT`).
+
+4. Run migrations and seeders:
+   ```bash
+   php artisan migrate --seed
+   ```
+
+5. Start the API server:
+   ```bash
+   php artisan serve
+   ```
+   API base URL: `http://localhost:8000/api`
+
+### Seeded Accounts
+All seeded accounts use the password `password`:
+- **Admin:** `admin@elearning.test`
+- **Teachers:** `teacher1@elearning.test`, `teacher2@elearning.test`
+- **Students:** `student1@elearning.test`, `student2@elearning.test`, `student3@elearning.test`
