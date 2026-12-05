@@ -23,6 +23,11 @@ class Quiz extends Model
         return $this->hasMany(Question::class)->orderBy('id');
     }
 
+    public function attempts(): HasMany
+    {
+        return $this->hasMany(QuizAttempt::class);
+    }
+
     /**
      * Auto-grade a student's submitted answers map ([question_id => selected_index]).
      */

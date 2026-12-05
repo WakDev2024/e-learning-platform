@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['title', 'description', 'category', 'price', 'teacher_id'])]
+#[Fillable(['title', 'description', 'category', 'category_id', 'price', 'teacher_id'])]
 class Course extends Model
 {
     use HasFactory;
@@ -23,6 +23,11 @@ class Course extends Model
     public function teacher(): BelongsTo
     {
         return $this->belongsTo(User::class, 'teacher_id');
+    }
+
+    public function categoryModel(): BelongsTo
+    {
+        return $this->belongsTo(Category::class, 'category_id');
     }
 
     public function lessons(): HasMany

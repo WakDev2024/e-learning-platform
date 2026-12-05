@@ -82,4 +82,14 @@ class User extends Authenticatable
             ->withPivot(['id', 'enrolled_at', 'progress'])
             ->withTimestamps();
     }
+
+    public function cartItems(): HasMany
+    {
+        return $this->hasMany(CartItem::class, 'student_id');
+    }
+
+    public function quizAttempts(): HasMany
+    {
+        return $this->hasMany(QuizAttempt::class, 'student_id');
+    }
 }

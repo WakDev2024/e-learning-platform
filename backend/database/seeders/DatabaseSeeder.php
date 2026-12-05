@@ -2,12 +2,15 @@
 
 namespace Database\Seeders;
 
+use App\Models\Category;
+use App\Models\Coupon;
 use App\Models\Course;
 use App\Models\Enrollment;
 use App\Models\Lesson;
 use App\Models\Payment;
 use App\Models\Question;
 use App\Models\Quiz;
+use App\Models\QuizAttempt;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
@@ -67,11 +70,17 @@ class DatabaseSeeder extends Seeder
             'role' => User::ROLE_STUDENT,
         ]);
 
+        // Categories
+        $webDev = Category::resolveByName('Web Development');
+        $dataScience = Category::resolveByName('Data Science');
+        $design = Category::resolveByName('Design');
+
         // Sample courses for Teacher 1
         $laravelCourse = Course::create([
             'title' => 'Laravel REST APIs from Scratch',
             'description' => 'Build clean, secure REST APIs with Laravel, Eloquent ORM, Form Requests, Policies, and Sanctum authentication.',
-            'category' => 'Web Development',
+            'category' => $webDev->name,
+            'category_id' => $webDev->id,
             'price' => 49.99,
             'teacher_id' => $teacher1->id,
         ]);
@@ -79,7 +88,8 @@ class DatabaseSeeder extends Seeder
         $reactCourse = Course::create([
             'title' => 'Modern React & Tailwind CSS',
             'description' => 'Master React hooks, React Router, Axios integration, and responsive UI design with Tailwind CSS.',
-            'category' => 'Web Development',
+            'category' => $webDev->name,
+            'category_id' => $webDev->id,
             'price' => 0.00,
             'teacher_id' => $teacher1->id,
         ]);
@@ -88,7 +98,8 @@ class DatabaseSeeder extends Seeder
         $pythonCourse = Course::create([
             'title' => 'Python for Data Analysis',
             'description' => 'Learn data cleaning, exploration, and visualization using Python, pandas, and real-world datasets.',
-            'category' => 'Data Science',
+            'category' => $dataScience->name,
+            'category_id' => $dataScience->id,
             'price' => 39.00,
             'teacher_id' => $teacher2->id,
         ]);
@@ -96,7 +107,8 @@ class DatabaseSeeder extends Seeder
         $uxCourse = Course::create([
             'title' => 'UI/UX Design Fundamentals',
             'description' => 'Design intuitive user flows, wireframes, and accessible interfaces for web and mobile apps.',
-            'category' => 'Design',
+            'category' => $design->name,
+            'category_id' => $design->id,
             'price' => 0.00,
             'teacher_id' => $teacher2->id,
         ]);
@@ -227,6 +239,33 @@ class DatabaseSeeder extends Seeder
             'course_id' => $reactCourse->id,
             'enrolled_at' => now()->subDay(),
             'progress' => 50.0,
+        ]);
+
+        // Sample Coupons
+        Coupon::create([
+            'code' => 'WELCOME20',
+            'discount_percent' => 20,
+            'expires_at' => now()->addMonths(6),
+            'is_active' => true,
+        ]);
+
+        Coupon::create([
+            'code' => 'STUDENT50',
+            'discount_percent' => 50,
+            'expires_at' => now()->addMonths(3),
+            'is_active' => true,
+        ]);
+
+        // Sample Quiz Attempt
+        QuizAttempt::create([
+            'student_id' => $student1->id,
+            'quiz_id' => $laravelQuiz->id,
+            'score' => 66.67,
+            'correct_count' => 2,
+            'total_questions' => 3,
+            'passed' => true,
+            'answers' => [],
+            'submitted_at' => now()->subDays(2),
         ]);
     }
 }
