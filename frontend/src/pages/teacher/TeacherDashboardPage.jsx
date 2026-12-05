@@ -10,23 +10,25 @@ export default function TeacherDashboardPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
-  async function loadMyCourses() {
-    setLoading(true);
-    setError('');
-    try {
-      const res = await apiClient.get('/courses', { params: { teacher_id: user.id } });
-      setCourses(res.data.data || []);
-    } catch (err) {
-      setError(getErrorMessage(err, 'Failed to load your courses.'));
-    } finally {
-      setLoading(false);
-    }
-  }
-
   useEffect(() => {
-    if (user?.id) {
-      loadMyCourses();
-    }
+    if (!user?.id) return;
+    let active = true;
+
+    apiClient
+      .get('/courses', { params: { teacher_id: user.id } })
+      .then((res) => {
+        if (active) setCourses(res.data.data || []);
+      })
+      .catch((err) => {
+        if (active) setError(getErrorMessage(err, 'Failed to load your courses.'));
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
   }, [user?.id]);
 
   async function handleDelete(courseId) {

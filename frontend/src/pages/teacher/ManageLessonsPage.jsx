@@ -15,25 +15,28 @@ export default function ManageLessonsPage() {
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
 
-  async function loadData() {
-    setLoading(true);
-    setError('');
-    try {
-      const [courseRes, lessonsRes] = await Promise.all([
-        apiClient.get(`/courses/${id}`),
-        apiClient.get(`/courses/${id}/lessons`),
-      ]);
-      setCourse(courseRes.data.data);
-      setLessons(lessonsRes.data.data || []);
-    } catch (err) {
-      setError(getErrorMessage(err, 'Unable to load lessons.'));
-    } finally {
-      setLoading(false);
-    }
-  }
-
   useEffect(() => {
-    loadData();
+    let active = true;
+
+    Promise.all([
+      apiClient.get(`/courses/${id}`),
+      apiClient.get(`/courses/${id}/lessons`),
+    ])
+      .then(([courseRes, lessonsRes]) => {
+        if (!active) return;
+        setCourse(courseRes.data.data);
+        setLessons(lessonsRes.data.data || []);
+      })
+      .catch((err) => {
+        if (active) setError(getErrorMessage(err, 'Unable to load lessons.'));
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
   }, [id]);
 
   function startEdit(lesson) {

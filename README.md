@@ -57,3 +57,26 @@ Tests run against the `e_learning_test` MySQL database configured in `backend/ph
 - **Quizzes:** `GET /courses/{course}/quizzes`, `GET /quizzes/{quiz}`, `POST /courses/{course}/quizzes`, `POST /quizzes/{quiz}/submit`
 - **Enrollments:** `POST /courses/{course}/enroll`, `GET /my-courses`, `PATCH /enrollments/{enrollment}/progress`
 - **Admin:** `GET /admin/users`, `POST /admin/users`, `PUT /admin/users/{user}`, `DELETE /admin/users/{user}`, `GET /admin/courses`, `DELETE /admin/courses/{course}`
+
+## Frontend Setup (`/frontend`)
+
+1. Copy environment config and install dependencies:
+   ```bash
+   cd frontend
+   cp .env.example .env
+   npm install
+   ```
+
+2. Ensure `VITE_API_URL` in `frontend/.env` points to your running Laravel API (`http://localhost:8000/api`).
+
+3. Start the Vite development server:
+   ```bash
+   npm run dev
+   ```
+   Frontend URL: `http://localhost:5173`
+
+4. Build for production or run the linter:
+   ```bash
+   npm run lint
+   npm run build
+   ```
