@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Course\StoreCourseRequest;
 use App\Http\Requests\Course\UpdateCourseRequest;
 use App\Http\Resources\CourseResource;
+use App\Models\Category;
 use App\Models\Course;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -26,6 +27,10 @@ class CourseController extends Controller
             $query->where('category', $request->string('category')->toString());
         }
 
+        if ($request->filled('category_id')) {
+            $query->where('category_id', (int) $request->input('category_id'));
+        }
+
         if ($request->filled('search')) {
             $term = $request->string('search')->toString();
             $query->where(function ($subQuery) use ($term): void {
@@ -39,11 +44,10 @@ class CourseController extends Controller
             $query->where('teacher_id', (int) $request->input('teacher_id'));
         }
 
-        $categories = Course::query()
-            ->select('category')
-            ->distinct()
-            ->orderBy('category')
-            ->pluck('category');
+        $categories = Category::query()->orderBy('name')->pluck('name');
+        if ($categories->isEmpty()) {
+            $categories = Course::query()->select('category')->distinct()->orderBy('category')->pluck('category');
+        }
 
         return CourseResource::collection($query->get())
             ->additional(['categories' => $categories]);
@@ -65,8 +69,10 @@ class CourseController extends Controller
     {
         Gate::authorize('create', Course::class);
 
+        $data = $this->syncCategoryFields($request->validated());
+
         $course = Course::create([
-            ...$request->validated(),
+            ...$data,
             'teacher_id' => $request->user()->id,
         ]);
 
@@ -81,7 +87,9 @@ class CourseController extends Controller
     {
         Gate::authorize('update', $course);
 
-        $course->update($request->validated());
+        $data = $this->syncCategoryFields($request->validated());
+
+        $course->update($data);
         $course->load('teacher')->loadCount(['lessons', 'quizzes']);
 
         return new CourseResource($course);
@@ -96,5 +104,22 @@ class CourseController extends Controller
         return response()->json([
             'message' => 'Course deleted successfully.',
         ]);
+    }
+
+    private function syncCategoryFields(array $data): array
+    {
+        if (! empty($data['category_id'])) {
+            $category = Category::find($data['category_id']);
+            if ($category) {
+                $data['category'] = $category->name;
+                $data['category_id'] = $category->id;
+            }
+        } elseif (! empty($data['category'])) {
+            $category = Category::resolveByName($data['category']);
+            $data['category'] = $category->name;
+            $data['category_id'] = $category->id;
+        }
+
+        return $data;
     }
 }

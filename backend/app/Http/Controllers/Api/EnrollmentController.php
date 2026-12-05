@@ -48,6 +48,9 @@ class EnrollmentController extends Controller
                 $payment->process();
             }
 
+            // Keep cart tidy if the student enrolled directly from the course page.
+            $student->cartItems()->where('course_id', $course->id)->delete();
+
             return $enrollment;
         });
 

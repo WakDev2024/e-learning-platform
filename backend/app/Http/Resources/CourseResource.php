@@ -17,6 +17,7 @@ class CourseResource extends JsonResource
             'title' => $this->title,
             'description' => $this->description,
             'category' => $this->category,
+            'category_id' => $this->category_id,
             'price' => (float) $this->price,
             'teacher_id' => $this->teacher_id,
             'teacher' => new UserResource($this->whenLoaded('teacher')),
@@ -28,6 +29,10 @@ class CourseResource extends JsonResource
             'is_enrolled' => $this->when(
                 $user !== null && $user->isStudent(),
                 fn () => $this->enrollments()->where('student_id', $user->id)->exists()
+            ),
+            'in_cart' => $this->when(
+                $user !== null && $user->isStudent(),
+                fn () => $user->cartItems()->where('course_id', $this->id)->exists()
             ),
             'created_at' => $this->created_at?->toISOString(),
         ];

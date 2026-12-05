@@ -14,6 +14,7 @@ class PaymentResource extends JsonResource
             'id' => $this->id,
             'enrollment_id' => $this->enrollment_id,
             'amount' => (float) $this->amount,
+            'coupon_code' => $this->coupon_code,
             'status' => $this->status,
             'created_at' => $this->created_at?->toISOString(),
         ];

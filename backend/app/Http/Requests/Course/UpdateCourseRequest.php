@@ -17,6 +17,7 @@ class UpdateCourseRequest extends FormRequest
             'title' => ['sometimes', 'required', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
             'category' => ['sometimes', 'required', 'string', 'max:100'],
+            'category_id' => ['sometimes', 'nullable', 'integer', 'exists:categories,id'],
             'price' => ['sometimes', 'required', 'numeric', 'min:0', 'max:99999.99'],
         ];
     }

@@ -16,7 +16,8 @@ class StoreCourseRequest extends FormRequest
         return [
             'title' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
-            'category' => ['required', 'string', 'max:100'],
+            'category' => ['required_without:category_id', 'string', 'max:100'],
+            'category_id' => ['sometimes', 'nullable', 'integer', 'exists:categories,id'],
             'price' => ['required', 'numeric', 'min:0', 'max:99999.99'],
         ];
     }
