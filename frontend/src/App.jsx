@@ -8,12 +8,15 @@ import RegisterPage from './pages/RegisterPage';
 import MyCoursesPage from './pages/student/MyCoursesPage';
 import CoursePlayerPage from './pages/student/CoursePlayerPage';
 import QuizPage from './pages/student/QuizPage';
+import CartPage from './pages/student/CartPage';
+import QuizHistoryPage from './pages/student/QuizHistoryPage';
 import TeacherDashboardPage from './pages/teacher/TeacherDashboardPage';
 import CourseFormPage from './pages/teacher/CourseFormPage';
 import ManageLessonsPage from './pages/teacher/ManageLessonsPage';
 import CreateQuizPage from './pages/teacher/CreateQuizPage';
 import AdminUsersPage from './pages/admin/AdminUsersPage';
 import AdminCoursesPage from './pages/admin/AdminCoursesPage';
+import AdminCatalogPage from './pages/admin/AdminCatalogPage';
 
 export default function App() {
   return (
@@ -49,6 +52,22 @@ export default function App() {
             element={
               <ProtectedRoute roles={['student']}>
                 <QuizPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/cart"
+            element={
+              <ProtectedRoute roles={['student']}>
+                <CartPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/quiz-history"
+            element={
+              <ProtectedRoute roles={['student']}>
+                <QuizHistoryPage />
               </ProtectedRoute>
             }
           />
@@ -109,6 +128,14 @@ export default function App() {
             element={
               <ProtectedRoute roles={['admin']}>
                 <AdminCoursesPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/catalog"
+            element={
+              <ProtectedRoute roles={['admin']}>
+                <AdminCatalogPage />
               </ProtectedRoute>
             }
           />

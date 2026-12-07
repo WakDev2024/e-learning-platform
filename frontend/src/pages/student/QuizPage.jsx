@@ -109,6 +109,9 @@ export default function QuizPage() {
               <Link to={`/courses/${quiz.course_id}/learn`} className="btn btn-primary">
                 Return to Course
               </Link>
+              <Link to="/quiz-history" className="btn btn-secondary">
+                View Quiz History
+              </Link>
             </div>
           </div>
 

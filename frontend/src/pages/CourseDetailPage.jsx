@@ -12,6 +12,7 @@ export default function CourseDetailPage() {
   const [course, setCourse] = useState(null);
   const [loading, setLoading] = useState(true);
   const [enrolling, setEnrolling] = useState(false);
+  const [addingToCart, setAddingToCart] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
 
@@ -37,11 +38,26 @@ export default function CourseDetailPage() {
           ? `Enrolled successfully! Mock payment of $${Number(payment.amount).toFixed(2)} completed.`
           : 'Enrolled in free course successfully!'
       );
-      setCourse((prev) => (prev ? { ...prev, is_enrolled: true } : prev));
+      setCourse((prev) => (prev ? { ...prev, is_enrolled: true, in_cart: false } : prev));
     } catch (err) {
       setError(getErrorMessage(err, 'Failed to enroll in course.'));
     } finally {
       setEnrolling(false);
+    }
+  }
+
+  async function handleAddToCart() {
+    setAddingToCart(true);
+    setError('');
+    setSuccess('');
+    try {
+      await apiClient.post('/cart', { course_id: course.id });
+      setCourse((prev) => (prev ? { ...prev, in_cart: true } : prev));
+      setSuccess('Course added to your cart.');
+    } catch (err) {
+      setError(getErrorMessage(err, 'Failed to add course to cart.'));
+    } finally {
+      setAddingToCart(false);
     }
   }
 
@@ -103,18 +119,35 @@ export default function CourseDetailPage() {
           )}
 
           {user?.role === 'student' && !course.is_enrolled && (
-            <button
-              type="button"
-              className="btn btn-primary"
-              disabled={enrolling}
-              onClick={handleEnroll}
-            >
-              {enrolling
-                ? 'Processing...'
-                : isFree
-                  ? 'Enroll for Free'
-                  : `Enroll & Pay $${Number(course.price).toFixed(2)}`}
-            </button>
+            <>
+              <button
+                type="button"
+                className="btn btn-primary"
+                disabled={enrolling}
+                onClick={handleEnroll}
+              >
+                {enrolling
+                  ? 'Processing...'
+                  : isFree
+                    ? 'Enroll for Free'
+                    : `Enroll & Pay $${Number(course.price).toFixed(2)}`}
+              </button>
+
+              {course.in_cart ? (
+                <Link to="/cart" className="btn btn-secondary">
+                  In Cart — Go to Checkout
+                </Link>
+              ) : (
+                <button
+                  type="button"
+                  className="btn btn-secondary"
+                  disabled={addingToCart}
+                  onClick={handleAddToCart}
+                >
+                  {addingToCart ? 'Adding...' : 'Add to Cart'}
+                </button>
+              )}
+            </>
           )}
 
           {user?.role === 'student' && course.is_enrolled && (

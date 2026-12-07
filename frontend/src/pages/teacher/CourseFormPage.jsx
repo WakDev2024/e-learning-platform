@@ -14,9 +14,17 @@ export default function CourseFormPage() {
     price: '0',
     description: '',
   });
+  const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(isEditing);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
+
+  useEffect(() => {
+    apiClient
+      .get('/categories')
+      .then((res) => setCategories(res.data.data || []))
+      .catch(() => {});
+  }, []);
 
   useEffect(() => {
     if (!isEditing) return;
@@ -104,12 +112,18 @@ export default function CourseFormPage() {
             id="course-category"
             name="category"
             type="text"
+            list="category-options"
             className="form-input"
             required
             value={form.category}
             onChange={handleChange}
             placeholder="e.g. Web Development, Data Science, Design"
           />
+          <datalist id="category-options">
+            {categories.map((cat) => (
+              <option key={cat.id} value={cat.name} />
+            ))}
+          </datalist>
         </div>
 
         <div className="form-group">

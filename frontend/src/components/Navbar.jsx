@@ -23,9 +23,17 @@ export default function Navbar() {
           </NavLink>
 
           {user?.role === 'student' && (
-            <NavLink to="/my-courses" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
-              My Courses
-            </NavLink>
+            <>
+              <NavLink to="/my-courses" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
+                My Courses
+              </NavLink>
+              <NavLink to="/cart" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
+                Cart
+              </NavLink>
+              <NavLink to="/quiz-history" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
+                Quiz History
+              </NavLink>
+            </>
           )}
 
           {user?.role === 'teacher' && (
@@ -46,6 +54,9 @@ export default function Navbar() {
               </NavLink>
               <NavLink to="/admin/courses" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
                 Manage Courses
+              </NavLink>
+              <NavLink to="/admin/catalog" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
+                Categories &amp; Coupons
               </NavLink>
             </>
           )}
