@@ -43,13 +43,12 @@ Route::middleware('auth:sanctum')->group(function (): void {
         Route::post('/courses/{course}/quizzes', [QuizController::class, 'store']);
     });
 
-    // Student enrollment, cart, checkout, progress & quiz history
+    // Student enrollment, cart, checkout & progress
     Route::middleware('role:student')->group(function (): void {
         Route::post('/courses/{course}/enroll', [EnrollmentController::class, 'enroll']);
         Route::get('/my-courses', [EnrollmentController::class, 'myCourses']);
         Route::patch('/enrollments/{enrollment}/progress', [EnrollmentController::class, 'updateProgress']);
         Route::post('/quizzes/{quiz}/submit', [QuizController::class, 'submit']);
-        Route::get('/my-quiz-attempts', [QuizController::class, 'myAttempts']);
 
         Route::get('/cart', [CartController::class, 'index']);
         Route::post('/cart', [CartController::class, 'store']);

@@ -59,7 +59,7 @@ Tests run against the `e_learning_test` MySQL database configured in `backend/ph
 - **Courses:** `GET /courses` (`?category=`, `?category_id=`, `?search=`, `?teacher_id=`), `GET /courses/{course}`, `POST /courses`, `PUT /courses/{course}`, `DELETE /courses/{course}`
 - **Categories:** `GET /categories`, `POST /admin/categories`, `DELETE /admin/categories/{category}`
 - **Lessons:** `GET /courses/{course}/lessons`, `POST /courses/{course}/lessons`, `PUT /lessons/{lesson}`, `DELETE /lessons/{lesson}`
-- **Quizzes & History:** `GET /courses/{course}/quizzes`, `GET /quizzes/{quiz}`, `POST /courses/{course}/quizzes`, `POST /quizzes/{quiz}/submit`, `GET /my-quiz-attempts`
+- **Quizzes:** `GET /courses/{course}/quizzes`, `GET /quizzes/{quiz}`, `POST /courses/{course}/quizzes`, `POST /quizzes/{quiz}/submit`
 - **Enrollments, Cart & Checkout:** `POST /courses/{course}/enroll`, `GET /my-courses`, `PATCH /enrollments/{enrollment}/progress`, `GET/POST /cart`, `DELETE /cart/{course}`, `POST /coupons/validate`, `POST /checkout`
 - **Admin:** `GET/POST /admin/users`, `PUT/DELETE /admin/users/{user}`, `GET/DELETE /admin/courses`, `GET/POST /admin/coupons`, `DELETE /admin/coupons/{coupon}`
 

@@ -87,9 +87,4 @@ class User extends Authenticatable
     {
         return $this->hasMany(CartItem::class, 'student_id');
     }
-
-    public function quizAttempts(): HasMany
-    {
-        return $this->hasMany(QuizAttempt::class, 'student_id');
-    }
 }

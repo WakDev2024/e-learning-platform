@@ -10,7 +10,6 @@ use App\Models\Lesson;
 use App\Models\Payment;
 use App\Models\Question;
 use App\Models\Quiz;
-use App\Models\QuizAttempt;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
@@ -254,18 +253,6 @@ class DatabaseSeeder extends Seeder
             'discount_percent' => 50,
             'expires_at' => now()->addMonths(3),
             'is_active' => true,
-        ]);
-
-        // Sample Quiz Attempt
-        QuizAttempt::create([
-            'student_id' => $student1->id,
-            'quiz_id' => $laravelQuiz->id,
-            'score' => 66.67,
-            'correct_count' => 2,
-            'total_questions' => 3,
-            'passed' => true,
-            'answers' => [],
-            'submitted_at' => now()->subDays(2),
         ]);
     }
 }

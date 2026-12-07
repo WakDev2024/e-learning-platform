@@ -9,7 +9,6 @@ import MyCoursesPage from './pages/student/MyCoursesPage';
 import CoursePlayerPage from './pages/student/CoursePlayerPage';
 import QuizPage from './pages/student/QuizPage';
 import CartPage from './pages/student/CartPage';
-import QuizHistoryPage from './pages/student/QuizHistoryPage';
 import TeacherDashboardPage from './pages/teacher/TeacherDashboardPage';
 import CourseFormPage from './pages/teacher/CourseFormPage';
 import ManageLessonsPage from './pages/teacher/ManageLessonsPage';
@@ -60,14 +59,6 @@ export default function App() {
             element={
               <ProtectedRoute roles={['student']}>
                 <CartPage />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/quiz-history"
-            element={
-              <ProtectedRoute roles={['student']}>
-                <QuizHistoryPage />
               </ProtectedRoute>
             }
           />

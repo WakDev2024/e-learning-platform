@@ -30,9 +30,6 @@ export default function Navbar() {
               <NavLink to="/cart" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
                 Cart
               </NavLink>
-              <NavLink to="/quiz-history" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
-                Quiz History
-              </NavLink>
             </>
           )}
 

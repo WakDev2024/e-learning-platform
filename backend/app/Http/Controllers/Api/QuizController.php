@@ -5,13 +5,10 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Quiz\StoreQuizRequest;
 use App\Http\Requests\Quiz\SubmitQuizRequest;
-use App\Http\Resources\QuizAttemptResource;
 use App\Http\Resources\QuizResource;
 use App\Models\Course;
 use App\Models\Quiz;
-use App\Models\QuizAttempt;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
@@ -85,40 +82,10 @@ class QuizController extends Controller
         }
 
         $quiz->load('questions');
-        $answers = $request->validated('answers');
-        $result = $quiz->grade($answers);
-
-        $attempt = QuizAttempt::create([
-            'student_id' => $student->id,
-            'quiz_id' => $quiz->id,
-            'score' => $result['score'],
-            'correct_count' => $result['correct_count'],
-            'total_questions' => $result['total_questions'],
-            'passed' => $result['passed'],
-            'answers' => $answers,
-            'submitted_at' => now(),
-        ]);
+        $result = $quiz->grade($request->validated('answers'));
 
         return response()->json([
-            'data' => [
-                ...$result,
-                'attempt_id' => $attempt->id,
-                'submitted_at' => $attempt->submitted_at->toISOString(),
-            ],
+            'data' => $result,
         ]);
-    }
-
-    public function myAttempts(Request $request): AnonymousResourceCollection
-    {
-        $query = $request->user()
-            ->quizAttempts()
-            ->with('quiz.course')
-            ->latest('submitted_at');
-
-        if ($request->filled('quiz_id')) {
-            $query->where('quiz_id', (int) $request->input('quiz_id'));
-        }
-
-        return QuizAttemptResource::collection($query->get());
     }
 }

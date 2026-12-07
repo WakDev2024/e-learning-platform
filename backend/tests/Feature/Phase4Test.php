@@ -5,10 +5,7 @@ namespace Tests\Feature;
 use App\Models\Category;
 use App\Models\Coupon;
 use App\Models\Course;
-use App\Models\Enrollment;
 use App\Models\Payment;
-use App\Models\Question;
-use App\Models\Quiz;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Sanctum\Sanctum;
@@ -115,50 +112,5 @@ class Phase4Test extends TestCase
             'coupon_code' => 'SAVE25',
             'status' => Payment::STATUS_COMPLETED,
         ]);
-    }
-
-    public function test_quiz_submission_records_attempt_history(): void
-    {
-        $teacher = User::factory()->create(['role' => User::ROLE_TEACHER]);
-        $student = User::factory()->create(['role' => User::ROLE_STUDENT]);
-
-        $course = Course::create([
-            'title' => 'SQL Mastery',
-            'category' => 'Databases',
-            'price' => 0,
-            'teacher_id' => $teacher->id,
-        ]);
-
-        $quiz = Quiz::create([
-            'title' => 'SELECT Basics',
-            'course_id' => $course->id,
-        ]);
-
-        $q1 = Question::create([
-            'quiz_id' => $quiz->id,
-            'text' => 'Which keyword filters rows?',
-            'options' => ['WHERE', 'GROUP BY', 'ORDER BY'],
-            'correct_index' => 0,
-        ]);
-
-        Enrollment::create([
-            'student_id' => $student->id,
-            'course_id' => $course->id,
-            'enrolled_at' => now(),
-            'progress' => 0,
-        ]);
-
-        Sanctum::actingAs($student);
-
-        $this->postJson("/api/quizzes/{$quiz->id}/submit", [
-            'answers' => [$q1->id => 0],
-        ])->assertOk()->assertJsonPath('data.score', 100);
-
-        $this->getJson('/api/my-quiz-attempts')
-            ->assertOk()
-            ->assertJsonCount(1, 'data')
-            ->assertJsonPath('data.0.quiz_id', $quiz->id)
-            ->assertJsonPath('data.0.score', 100)
-            ->assertJsonPath('data.0.passed', true);
     }
 }
