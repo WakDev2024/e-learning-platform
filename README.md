@@ -37,11 +37,15 @@ Full-stack e-learning platform built with **Laravel** (REST API + Sanctum) and *
    ```
    API base URL: `http://localhost:8000/api`
 
-### Seeded Accounts
+### Seeded Accounts & Coupons
 All seeded accounts use the password `password`:
 - **Admin:** `admin@elearning.test`
 - **Teachers:** `teacher1@elearning.test`, `teacher2@elearning.test`
 - **Students:** `student1@elearning.test`, `student2@elearning.test`, `student3@elearning.test`
+
+Seeded coupon codes for cart checkout:
+- `WELCOME20` (20% off)
+- `STUDENT50` (50% off)
 
 ### Running Automated Tests
 ```bash
@@ -52,11 +56,12 @@ Tests run against the `e_learning_test` MySQL database configured in `backend/ph
 
 ### Key API Endpoints (`/api`)
 - **Auth:** `POST /register`, `POST /login`, `POST /logout`, `GET /me`
-- **Courses:** `GET /courses` (`?category=`, `?search=`, `?teacher_id=`), `GET /courses/{course}`, `POST /courses`, `PUT /courses/{course}`, `DELETE /courses/{course}`
+- **Courses:** `GET /courses` (`?category=`, `?category_id=`, `?search=`, `?teacher_id=`), `GET /courses/{course}`, `POST /courses`, `PUT /courses/{course}`, `DELETE /courses/{course}`
+- **Categories:** `GET /categories`, `POST /admin/categories`, `DELETE /admin/categories/{category}`
 - **Lessons:** `GET /courses/{course}/lessons`, `POST /courses/{course}/lessons`, `PUT /lessons/{lesson}`, `DELETE /lessons/{lesson}`
-- **Quizzes:** `GET /courses/{course}/quizzes`, `GET /quizzes/{quiz}`, `POST /courses/{course}/quizzes`, `POST /quizzes/{quiz}/submit`
-- **Enrollments:** `POST /courses/{course}/enroll`, `GET /my-courses`, `PATCH /enrollments/{enrollment}/progress`
-- **Admin:** `GET /admin/users`, `POST /admin/users`, `PUT /admin/users/{user}`, `DELETE /admin/users/{user}`, `GET /admin/courses`, `DELETE /admin/courses/{course}`
+- **Quizzes & History:** `GET /courses/{course}/quizzes`, `GET /quizzes/{quiz}`, `POST /courses/{course}/quizzes`, `POST /quizzes/{quiz}/submit`, `GET /my-quiz-attempts`
+- **Enrollments, Cart & Checkout:** `POST /courses/{course}/enroll`, `GET /my-courses`, `PATCH /enrollments/{enrollment}/progress`, `GET/POST /cart`, `DELETE /cart/{course}`, `POST /coupons/validate`, `POST /checkout`
+- **Admin:** `GET/POST /admin/users`, `PUT/DELETE /admin/users/{user}`, `GET/DELETE /admin/courses`, `GET/POST /admin/coupons`, `DELETE /admin/coupons/{coupon}`
 
 ## Frontend Setup (`/frontend`)
 
