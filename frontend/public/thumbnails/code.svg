@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="40" y1="0" x2="600" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#111827"/>
+      <stop offset="1" stop-color="#1D4ED8"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <rect x="64" y="48" width="512" height="264" rx="18" fill="#0B1220" fill-opacity="0.72"/>
+  <text x="96" y="128" fill="#86EFAC" font-family="ui-monospace, Consolas, monospace" font-size="28">GET /api/courses</text>
+  <text x="96" y="176" fill="#93C5FD" font-family="ui-monospace, Consolas, monospace" font-size="28">{ "{ status: 200 }" }</text>
+  <text x="96" y="224" fill="#FDE68A" font-family="ui-monospace, Consolas, monospace" font-size="28">auth: sanctum</text>
+  <text x="96" y="272" fill="#ffffff" fill-opacity="0.8" font-family="ui-monospace, Consolas, monospace" font-size="28">return CourseResource</text>
+</svg>

@@ -1,9 +1,11 @@
-import { NavLink, Link, useNavigate } from 'react-router-dom';
+import { NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import BrandLogo from './BrandLogo';
 
 export default function Navbar() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const initial = user?.name?.trim().charAt(0).toUpperCase() || 'U';
 
   async function handleLogout() {
     await logout();
@@ -13,9 +15,7 @@ export default function Navbar() {
   return (
     <header className="navbar">
       <div className="container navbar-inner">
-        <Link to="/" className="navbar-brand">
-          E-Learning Platform
-        </Link>
+        <BrandLogo />
 
         <nav className="navbar-links" aria-label="Main navigation">
           <NavLink to="/" end className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
@@ -36,7 +36,7 @@ export default function Navbar() {
           {user?.role === 'teacher' && (
             <>
               <NavLink to="/teacher" end className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
-                Teacher Dashboard
+                Dashboard
               </NavLink>
               <NavLink to="/teacher/courses/new" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
                 New Course
@@ -63,6 +63,7 @@ export default function Navbar() {
           {user ? (
             <>
               <span className="user-chip">
+                <span className="avatar">{initial}</span>
                 {user.name}
                 <span className="badge badge-primary">{user.role}</span>
               </span>
@@ -76,7 +77,7 @@ export default function Navbar() {
                 Login
               </NavLink>
               <NavLink to="/register" className="btn btn-primary btn-sm">
-                Register
+                Get started
               </NavLink>
             </>
           )}

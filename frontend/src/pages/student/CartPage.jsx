@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import apiClient, { getErrorMessage } from '../../api/client';
 import LoadingSpinner from '../../components/LoadingSpinner';
+import CourseThumbnail from '../../components/CourseThumbnail';
 
 export default function CartPage() {
   const [items, setItems] = useState([]);
@@ -141,14 +142,19 @@ export default function CartPage() {
         <div className="player-layout">
           <div className="stack-md">
             {items.map((course) => (
-              <div key={course.id} className="card row-between">
-                <div>
+              <div key={course.id} className="card cart-item">
+                <CourseThumbnail course={course} className="cart-thumb" />
+
+                <div className="cart-item-info">
                   <span className="badge badge-primary">{course.category}</span>
                   <h3 className="card-title" style={{ marginTop: '0.4rem' }}>
                     <Link to={`/courses/${course.id}`}>{course.title}</Link>
                   </h3>
-                  <p className="muted">Instructor: {course.teacher?.name || 'Instructor'}</p>
+                  <p className="muted" style={{ margin: 0 }}>
+                    Instructor: {course.teacher?.name || 'Instructor'}
+                  </p>
                 </div>
+
                 <div className="row-gap">
                   <strong>
                     {Number(course.price) === 0 ? 'Free' : `$${Number(course.price).toFixed(2)}`}

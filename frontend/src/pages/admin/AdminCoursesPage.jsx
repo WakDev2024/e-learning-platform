@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import apiClient, { getErrorMessage } from '../../api/client';
 import LoadingSpinner from '../../components/LoadingSpinner';
+import CourseThumbnail from '../../components/CourseThumbnail';
 
 export default function AdminCoursesPage() {
   const [courses, setCourses] = useState([]);
@@ -53,6 +54,7 @@ export default function AdminCoursesPage() {
           <thead>
             <tr>
               <th>ID</th>
+              <th>Preview</th>
               <th>Title</th>
               <th>Category</th>
               <th>Teacher</th>
@@ -64,7 +66,7 @@ export default function AdminCoursesPage() {
           <tbody>
             {courses.length === 0 ? (
               <tr>
-                <td colSpan={7} className="muted">
+                <td colSpan={8} className="muted">
                   No courses available.
                 </td>
               </tr>
@@ -72,6 +74,9 @@ export default function AdminCoursesPage() {
               courses.map((course) => (
                 <tr key={course.id}>
                   <td>#{course.id}</td>
+                  <td>
+                    <CourseThumbnail course={course} className="table-thumb" />
+                  </td>
                   <td>
                     <Link to={`/courses/${course.id}`}>{course.title}</Link>
                   </td>

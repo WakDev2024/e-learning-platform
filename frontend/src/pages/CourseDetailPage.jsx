@@ -3,6 +3,8 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import apiClient, { getErrorMessage } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import LoadingSpinner from '../components/LoadingSpinner';
+import CourseThumbnail from '../components/CourseThumbnail';
+import Icon from '../components/Icon';
 
 export default function CourseDetailPage() {
   const { id } = useParams();
@@ -81,104 +83,154 @@ export default function CourseDetailPage() {
 
   const isFree = Number(course.price) === 0;
   const isOwner = user?.role === 'teacher' && user.id === course.teacher_id;
+  const lessons = Array.isArray(course.lessons) ? course.lessons : [];
 
   return (
     <div className="container stack-lg">
       <div>
         <Link to="/" className="muted">
-          &larr; Back to Course Catalogue
+          &larr; Back to course catalogue
         </Link>
       </div>
 
       {error && <div className="alert alert-error">{error}</div>}
       {success && <div className="alert alert-success">{success}</div>}
 
-      <div className="card course-detail-card stack-md">
-        <div className="row-between">
-          <span className="badge badge-primary">{course.category}</span>
-          <span className="price-tag">{isFree ? 'Free' : `$${Number(course.price).toFixed(2)}`}</span>
+      <section className="card course-hero">
+        <div className="course-hero-media">
+          <CourseThumbnail course={course} eager />
         </div>
 
-        <h1 className="page-title">{course.title}</h1>
+        <div className="course-hero-body">
+          <div className="row-gap">
+            <span className="badge badge-primary">{course.category}</span>
+            {isFree && <span className="badge badge-success">Free</span>}
+          </div>
 
-        <p>{course.description || 'No description provided for this course.'}</p>
+          <h1 className="page-title">{course.title}</h1>
 
-        <div className="row-gap muted">
-          <span>Instructor: <strong>{course.teacher?.name || 'Unknown'}</strong></span>
-          <span>·</span>
-          <span>{course.lessons_count ?? 0} lessons</span>
-          <span>·</span>
-          <span>{course.quizzes_count ?? 0} quizzes</span>
+          <p className="page-subtitle">
+            {course.description || 'No description provided for this course.'}
+          </p>
+
+          <div className="course-meta-list">
+            <span className="course-meta-item">
+              <Icon name="users" size={15} />
+              {course.teacher?.name || 'Unknown instructor'}
+            </span>
+            <span className="course-meta-item">
+              <Icon name="play" size={15} />
+              {course.lessons_count ?? 0} lessons
+            </span>
+            <span className="course-meta-item">
+              <Icon name="quiz" size={15} />
+              {course.quizzes_count ?? 0} quizzes
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <div className="course-detail-layout">
+        <div className="stack-lg">
+          <div className="card stack-sm">
+            <h2 className="card-title">Course content</h2>
+            {lessons.length === 0 ? (
+              <p className="muted">No lessons have been published for this course yet.</p>
+            ) : (
+              <ol className="content-lesson-list">
+                {lessons.map((lesson, index) => (
+                  <li key={lesson.id}>
+                    <span className="content-lesson-index">{index + 1}</span>
+                    <span>{lesson.title}</span>
+                  </li>
+                ))}
+              </ol>
+            )}
+          </div>
         </div>
 
-        <div className="row-gap">
-          {!user && (
-            <button type="button" className="btn btn-primary" onClick={() => navigate('/login')}>
-              Login to Enroll
-            </button>
-          )}
+        <aside className="card course-buy-card">
+          <div className="course-buy-price">
+            <span className={`price ${isFree ? 'is-free' : ''}`}>
+              {isFree ? 'Free' : `$${Number(course.price).toFixed(2)}`}
+            </span>
+          </div>
+          <p className="muted" style={{ margin: 0 }}>
+            {isFree
+              ? 'Free access — start learning today.'
+              : 'One-time payment · lifetime access'}
+          </p>
 
-          {user?.role === 'student' && !course.is_enrolled && (
-            <>
-              <button
-                type="button"
-                className="btn btn-primary"
-                disabled={enrolling}
-                onClick={handleEnroll}
-              >
-                {enrolling
-                  ? 'Processing...'
-                  : isFree
-                    ? 'Enroll for Free'
-                    : `Enroll & Pay $${Number(course.price).toFixed(2)}`}
+          <div className="stack-sm">
+            {!user && (
+              <button type="button" className="btn btn-primary btn-block" onClick={() => navigate('/login')}>
+                Login to enroll
               </button>
+            )}
 
-              {course.in_cart ? (
-                <Link to="/cart" className="btn btn-secondary">
-                  In Cart — Go to Checkout
-                </Link>
-              ) : (
+            {user?.role === 'student' && !course.is_enrolled && (
+              <>
                 <button
                   type="button"
-                  className="btn btn-secondary"
-                  disabled={addingToCart}
-                  onClick={handleAddToCart}
+                  className="btn btn-primary btn-block"
+                  disabled={enrolling}
+                  onClick={handleEnroll}
                 >
-                  {addingToCart ? 'Adding...' : 'Add to Cart'}
+                  {enrolling
+                    ? 'Processing...'
+                    : isFree
+                      ? 'Enroll for free'
+                      : `Enroll & pay $${Number(course.price).toFixed(2)}`}
                 </button>
-              )}
-            </>
-          )}
 
-          {user?.role === 'student' && course.is_enrolled && (
-            <Link to={`/courses/${course.id}/learn`} className="btn btn-primary">
-              Open Course Player
-            </Link>
-          )}
+                {course.in_cart ? (
+                  <Link to="/cart" className="btn btn-secondary btn-block">
+                    In cart — go to checkout
+                  </Link>
+                ) : (
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-block"
+                    disabled={addingToCart}
+                    onClick={handleAddToCart}
+                  >
+                    {addingToCart ? 'Adding...' : 'Add to cart'}
+                  </button>
+                )}
+              </>
+            )}
 
-          {isOwner && (
-            <>
-              <Link to={`/teacher/courses/${course.id}/lessons`} className="btn btn-primary">
-                Manage Lessons
+            {user?.role === 'student' && course.is_enrolled && (
+              <Link to={`/courses/${course.id}/learn`} className="btn btn-primary btn-block">
+                Continue learning
               </Link>
-              <Link to={`/teacher/courses/${course.id}/quizzes/new`} className="btn btn-secondary">
-                Create Quiz
-              </Link>
-            </>
-          )}
-        </div>
+            )}
+
+            {isOwner && (
+              <>
+                <Link to={`/teacher/courses/${course.id}/lessons`} className="btn btn-primary btn-block">
+                  Manage lessons
+                </Link>
+                <Link
+                  to={`/teacher/courses/${course.id}/quizzes/new`}
+                  className="btn btn-secondary btn-block"
+                >
+                  Create quiz
+                </Link>
+              </>
+            )}
+          </div>
+
+          <hr className="divider" />
+
+          <div className="buy-includes">
+            <span><Icon name="check" size={16} /> Full lifetime access</span>
+            <span><Icon name="check" size={16} /> {course.lessons_count ?? 0} video lessons</span>
+            <span><Icon name="check" size={16} /> Auto-graded quizzes</span>
+            <span><Icon name="check" size={16} /> Progress tracking</span>
+          </div>
+        </aside>
       </div>
-
-      {Array.isArray(course.lessons) && course.lessons.length > 0 && (
-        <div className="card">
-          <h2 className="card-title">Course Content</h2>
-          <ol className="stack-sm">
-            {course.lessons.map((lesson) => (
-              <li key={lesson.id}>{lesson.title}</li>
-            ))}
-          </ol>
-        </div>
-      )}
     </div>
   );
 }
